@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EDM HMI | Anirudh Amin</title>
+  <meta name="description" content="A self-contained monitoring unit for an electrical discharge machine: it counts cycles, logs them to an SD card, and shows live status on a screen and a web page.">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffffff'/%3E%3Crect x='12' y='5' width='8' height='7' fill='%23fff200'/%3E%3Crect x='12' y='12' width='8' height='15' fill='%23da291c'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body id="top">
+
+  <header class="nav">
+    <div class="nav__bar">
+      <a class="nav__brand" href="../index.html" aria-label="Anirudh Amin, home"><span class="nav__mark" aria-hidden="true"></span><span class="nav__name">Anirudh Amin</span></a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      <ul class="nav__links" id="menu">
+        <li><a class="nav__link" href="../index.html#rover">Rover</a></li>
+        <li><a class="nav__link" href="../index.html#projects">Projects</a></li>
+        <li><a class="nav__link" href="../index.html#experience">Experience</a></li>
+        <li><a class="nav__link" href="../index.html#skills">Skills</a></li>
+        <li><a class="nav__link" href="../index.html#contact">Contact</a></li>
+      </ul>
+      <a class="nav__aside" href="../assets/Anirudh-Amin-Resume.pdf">Resume</a>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="phead">
+      <div class="wrap">
+        <a class="crumb" href="../index.html#projects">All projects</a>
+        <div class="phead__grid">
+          <div>
+            <h1 class="title title--lg">EDM HMI</h1>
+            <p class="lede">A self-contained monitoring unit for an electrical discharge machine (EDM), designed during my internship at AVIRATA Defence Systems. It watches the machine with a distance sensor, counts finished cycles, logs each one with a timestamp, and shows live status on a screen and a web page.</p>
+          </div>
+          <div class="phead__media">
+            <img src="../assets/edm-display.jpg" width="720" height="679" alt="The unit's display showing a cycle count of 0003, event state, run and idle timers, and distance in millimetres.">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt">
+      <div class="wrap">
+        <h2 class="title">The problem</h2>
+        <p class="prose">Counting how many jobs an EDM has run, and how long it spends running or sitting idle, is usually done by hand. The unit does it without touching the machine's electronics. A time-of-flight sensor points at a moving part, and the distance tells the unit what the machine is doing.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2 class="title">Hardware and firmware</h2>
+        <dl class="spec">
+          <div class="spec__row"><dt>Controller</dt><dd>Waveshare ESP32-S3-Touch-LCD-4 board with a 480 × 480 pixel touch display</dd></div>
+          <div class="spec__row"><dt>Sensor</dt><dd>M5Stack VL53L0X time-of-flight distance sensor on I²C</dd></div>
+          <div class="spec__row"><dt>Storage</dt><dd>microSD card over SD_MMC, holding config.cfg, datalog.csv, and the saved state</dd></div>
+          <div class="spec__row"><dt>Interfaces</dt><dd>Onboard screen, Wi-Fi web dashboard, USB mass-storage access to the log, one BOOT button</dd></div>
+          <div class="spec__row"><dt>Firmware</dt><dd>Arduino framework, with an LVGL v8 interface laid out in EEZ Studio</dd></div>
+          <div class="spec__row"><dt>Concurrency</dt><dd>Two tasks pinned to separate cores, synchronized with mutexes and a queue</dd></div>
+          <div class="spec__row"><dt>Signal filter</dt><dd>5-sample median that updates only when the value moves more than 5 mm</dd></div>
+          <div class="spec__row"><dt>Networking</dt><dd>Wi-Fi credentials from config.cfg, with a WiFiManager access point as fallback</dd></div>
+        </dl>
+        <div class="figs">
+          <figure class="fig fig--wide">
+            <button class="fig__open" type="button">
+              <img src="../assets/edm-block-diagram.png" width="1540" height="750" loading="lazy" alt="Block diagram: a VL53L0X sensor on I2C and a BOOT button feed an ESP32-S3, which drives the display and backlight, the SD card over SD_MMC, and the USB port as mass storage.">
+            </button>
+            <figcaption>Block diagram: sensor, button, display, SD card, and USB around the ESP32-S3. Click to enlarge.</figcaption>
+          </figure>
+          <figure class="fig fig--narrow">
+            <button class="fig__open" type="button">
+              <img src="../assets/edm-sensor.jpg" width="485" height="581" loading="lazy" alt="M5Stack Mini ToF 90 degree distance sensor with its cable attached.">
+            </button>
+            <figcaption>The M5Stack Mini ToF-90° distance sensor.</figcaption>
+          </figure>
+        </div>
+        <div class="figs">
+          <figure class="fig fig--board">
+            <button class="fig__open" type="button">
+              <img src="../assets/edm-board.jpg" width="1045" height="1100" loading="lazy" alt="Back of the Waveshare ESP32-S3-Touch-LCD-4 board showing the ESP32-S3 module, microSD slot, USB-C port, and green screw terminals.">
+            </button>
+            <figcaption>The back of the board. Click to enlarge.</figcaption>
+          </figure>
+          <div class="figs__note">
+            <h3 class="sub">The board</h3>
+            <p class="text">The display, ESP32-S3 module, and microSD slot sit on one Waveshare board. A green screw-terminal block brings out the 7 to 36 V DC input, RS485, CAN, and I²C, so the unit can be powered from a machine supply and wired to the sensor without a breakout. The board also has a battery connector, an RTC connector, and BOOT and RESET buttons.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt">
+      <div class="wrap">
+        <h2 class="title">How it works</h2>
+        <ol class="steps">
+          <li>
+            <h4>Measure</h4>
+            <p>The VL53L0X reads the distance to a moving part of the machine. Out-of-range and error readings are discarded.</p>
+          </li>
+          <li>
+            <h4>Filter</h4>
+            <p>A 5-sample median removes single-sample jitter without lagging behind real movement.</p>
+          </li>
+          <li>
+            <h4>Classify</h4>
+            <p>Three thresholds from config.cfg sort each reading into CLOSE, ON, OFF, or FAR when there is no valid reading.</p>
+          </li>
+          <li>
+            <h4>Count</h4>
+            <p>Every ON to OFF transition closes one machine cycle and adds one to the job count. Run time and idle time are tracked separately.</p>
+          </li>
+          <li>
+            <h4>Log</h4>
+            <p>Each finished cycle is appended to datalog.csv with date, time, cycle number, ON duration, and idle duration. Counters are checkpointed to the SD card, so a power cut does not reset them.</p>
+          </li>
+          <li>
+            <h4>Display</h4>
+            <p>The screen redraws only the values that changed. A web page over Wi-Fi mirrors the same data and updates in place.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2 class="title">On the unit</h2>
+        <p class="lede">Three screens run on the display, photographed on the unit itself.</p>
+        <div class="figs">
+          <figure class="fig fig--third">
+            <button class="fig__open" type="button">
+              <img src="../assets/edm-hmi-count.jpg" width="1100" height="1076" loading="lazy" alt="Main screen showing count 0003, event OFF, time 00:00:39, idle 00:03:19, and distance 567 mm.">
+            </button>
+            <figcaption>Live status: cycle count, event state, run and idle timers, and distance.</figcaption>
+          </figure>
+          <figure class="fig fig--third">
+            <button class="fig__open" type="button">
+              <img src="../assets/edm-hmi-config.jpg" width="1062" height="1100" loading="lazy" alt="Configuration screen read from config.cfg showing logging disabled, the Wi-Fi name, and thresholds CLS 250 mm, ONS 350 mm, OFS 450 mm.">
+            </button>
+            <figcaption>Configuration read from the SD card: logging, Wi-Fi, and the three thresholds.</figcaption>
+          </figure>
+          <figure class="fig fig--third">
+            <button class="fig__open" type="button">
+              <img src="../assets/edm-hmi-files.jpg" width="1077" height="1100" loading="lazy" alt="File access mode screen listing datalog.csv and config.cfg, with system tasks suspended.">
+            </button>
+            <figcaption>File access mode: the SD card appears as a USB drive for datalog.csv and config.cfg.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt">
+      <div class="wrap">
+        <div class="split" style="margin-top: 0;">
+          <div>
+            <h3 class="sub">One button</h3>
+            <p class="text">A long press (2 seconds or more) resets all counters and timers and clears the saved state. A short press switches the SD card into USB mass-storage mode, so the log can be copied to a PC without opening the enclosure. If no card is mounted, the screen shows a short warning instead.</p>
+          </div>
+          <div>
+            <h3 class="sub">Settings without recompiling</h3>
+            <p class="text">config.cfg on the SD card sets logging on or off, the Wi-Fi name and password, and the three distance thresholds. Thresholds are applied only if they follow the order CLS &lt; ONS &lt; OFS; otherwise the device keeps the previous or default values.</p>
+          </div>
+        </div>
+        <div class="figs">
+          <figure class="fig fig--half">
+            <button class="fig__open" type="button">
+              <img src="../assets/edm-web-dashboard.jpg" width="1024" height="559" loading="lazy" alt="Web dashboard in a browser at edm-machine.local showing state ON, distance 0310 mm, count 0003, ON time 01:35:12 and idle time 00:04:55.">
+            </button>
+            <figcaption>The web dashboard served over Wi-Fi at edm-machine.local.</figcaption>
+          </figure>
+          <figure class="fig fig--half">
+            <button class="fig__open" type="button">
+              <img src="../assets/edm-eez-studio.jpg" width="1533" height="654" loading="lazy" alt="EEZ Studio project showing the settings screen of the on-device interface with logging, Wi-Fi, and threshold values.">
+            </button>
+            <figcaption>The on-device interface, laid out in EEZ Studio.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <p class="result" style="margin-top: 0;">The unit runs unattended and keeps its counts through power loss. The shop floor gets a live display, everyone else gets a web view of machine use, and nobody types in a cycle count.</p>
+      </div>
+    </section>
+
+    <section class="section section--alt next">
+      <div class="wrap">
+        <a class="next__link" href="split-ac-fault-detection.html">
+          <span class="next__label">Next project</span>
+          <span class="next__name">Split AC Fault Detection</span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="foot dark">
+    <div class="wrap foot__bar"><span class="nav__mark" aria-hidden="true"></span><span>© 2026 Anirudh Amin</span><a href="#top">Back to top</a></div>
+  </footer>
+
+  <dialog class="viewer" id="viewer" aria-label="Enlarged image">
+    <img class="viewer__img" alt="">
+    <div class="viewer__bar">
+      <p class="viewer__cap"></p>
+      <button class="viewer__close" type="button">Close</button>
+    </div>
+  </dialog>
+
+  <script src="../script.js"></script>
+</body>
+</html>

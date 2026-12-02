@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ESC Simulink Model | Anirudh Amin</title>
+  <meta name="description" content="A Simulink and Simscape model of a PWM-controlled brushless DC electronic speed controller, built so its controller can move onto STM32 firmware.">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffffff'/%3E%3Crect x='12' y='5' width='8' height='7' fill='%23fff200'/%3E%3Crect x='12' y='12' width='8' height='15' fill='%23da291c'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body id="top">
+
+  <header class="nav">
+    <div class="nav__bar">
+      <a class="nav__brand" href="../index.html" aria-label="Anirudh Amin, home"><span class="nav__mark" aria-hidden="true"></span><span class="nav__name">Anirudh Amin</span></a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      <ul class="nav__links" id="menu">
+        <li><a class="nav__link" href="../index.html#rover">Rover</a></li>
+        <li><a class="nav__link" href="../index.html#projects">Projects</a></li>
+        <li><a class="nav__link" href="../index.html#experience">Experience</a></li>
+        <li><a class="nav__link" href="../index.html#skills">Skills</a></li>
+        <li><a class="nav__link" href="../index.html#contact">Contact</a></li>
+      </ul>
+      <a class="nav__aside" href="../assets/Anirudh-Amin-Resume.pdf">Resume</a>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="phead phead--solo">
+      <div class="wrap">
+        <a class="crumb" href="../index.html#projects">All projects</a>
+        <div class="phead__grid">
+          <div>
+            <h1 class="title title--lg">ESC Simulink Model</h1>
+            <p class="lede">A Simulink and Simscape model of a brushless DC electronic speed controller. It takes an RC-style throttle signal and holds the motor at the requested speed, and it is built so the controller can move onto STM32 firmware later.</p>
+            <div class="phead__actions">
+              <a class="btn btn--solid" href="https://github.com/anirudhamin10-dot/ESC-Simulink-Model" target="_blank" rel="noopener">View model on GitHub</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt">
+      <div class="wrap">
+        <h2 class="title">The model</h2>
+        <p class="lede">A 1 to 2 ms throttle pulse at 50 Hz is decoded into a speed reference. A speed loop turns it into a duty cycle, and a commutation stage drives a three-phase MOSFET inverter.</p>
+        <div class="figs">
+          <figure class="fig fig--full">
+            <button class="fig__open" type="button">
+              <img src="../assets/projects/esc-simulink-model.png" width="1494" height="494" alt="Simulink model: a throttle subsystem feeds the controller, which drives a gate driver and inverter into the Crouzet motor and a load subsystem. Filtered RPM and rotor angle return to the controller.">
+            </button>
+            <figcaption>The top-level Simulink model. The controller maps onto firmware; the gate driver, inverter, motor, and load are model only. Click to enlarge.</figcaption>
+          </figure>
+        </div>
+        <p class="prose" style="margin-top: 28px;"><strong>Status: simulation only.</strong> Current limiting is not implemented yet.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2 class="title">Model details</h2>
+        <dl class="spec">
+          <div class="spec__row"><dt>Motor</dt><dd>Crouzet 80120301 from the Simscape Electrical part selector: 24 V, 4 pole pairs, 205 W, rated 1.526 N·m at 1400 rpm and 11.9 A</dd></div>
+          <div class="spec__row"><dt>MOSFETs</dt><dd>N-channel, parameterised from the Infineon IRFB7430PBF (40 V) datasheet, including parasitic capacitances and body diode</dd></div>
+          <div class="spec__row"><dt>Gate drivers</dt><dd>Ideal: a controlled voltage source per gate (12 V on, 0 V off) with input filtering. No bootstrap, under-voltage lockout, or driver delays are modelled.</dd></div>
+          <div class="spec__row"><dt>DC bus</dt><dd>24 V source with a bus capacitor</dd></div>
+          <div class="spec__row"><dt>Commutation</dt><dd>6-step (trapezoidal), with the sector chosen from rotor angle and an electrical offset of 2π/6</dd></div>
+          <div class="spec__row"><dt>PWM</dt><dd>10 kHz carrier, low side chopped with a complementary high side and 1 µs dead time</dd></div>
+          <div class="spec__row"><dt>Speed loop</dt><dd>Discrete PI at 1 kHz plus feedforward (reference ÷ 1720 rpm), output limits ±0.5, clamping anti-windup, and a final duty clamp of 0 to 1</dd></div>
+          <div class="spec__row"><dt>Throttle decode</dt><dd>Input-capture-style pulse-width measurement that maps 1 to 2 ms onto 260 to 1400 rpm, with anything under 3% meaning stop</dd></div>
+          <div class="spec__row"><dt>Feedback</dt><dd>RPM through a 50 Hz first-order low-pass, at 1 kHz</dd></div>
+          <div class="spec__row"><dt>Solver</dt><dd>Fixed step of 1e-6 s, with the Simscape local solver (Backward Euler)</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section section--alt">
+      <div class="wrap">
+        <h2 class="title">Limits found while tuning</h2>
+        <ul class="list" style="max-width: 66ch;">
+          <li>Duty is limited to about 0.05 to 0.85 when chopping, with full-on above 0.85. With the Infineon device model, a complementary window shorter than about 10 to 15 µs gave wrong speeds.</li>
+          <li>Duty below about 0.15 is unstable in open loop, so the speed reference is floored at 260 rpm.</li>
+          <li>With the datasheet motor at 24 V, the no-load speed is about 1720 rpm.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2 class="title">From model to firmware</h2>
+        <p class="lede">Each controller block has a direct counterpart on an STM32.</p>
+        <div class="tbl-wrap" tabindex="0" role="region" aria-label="Model blocks and their firmware counterparts">
+          <table class="tbl">
+            <thead>
+              <tr><th scope="col">In the simulation</th><th scope="col">In firmware</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Input Capture subsystem</th><td>Timer input capture on the throttle pin</td></tr>
+              <tr><th scope="row">Speed PI at 1 kHz</th><td>Periodic timer interrupt</td></tr>
+              <tr><th scope="row">Commutation and PWM</th><td>Advanced timer (TIM1) with dead time and break</td></tr>
+              <tr><th scope="row">Rate limiter</th><td>Software ramp</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3 class="sub" style="margin-top: clamp(48px, 7vw, 80px);">Run it yourself</h3>
+        <p class="prose">You need MATLAB R2026b with Simulink, Simscape, and Simscape Electrical.</p>
+        <ol class="list list--num" style="max-width: 66ch; margin-top: 20px; padding-left: 0;">
+          <li>Open ESC.slx.</li>
+          <li>Set the stop time to 1 s.</li>
+          <li>Run it. The scopes show throttle, reference rpm, duty, speed, and phase A current.</li>
+          <li>The load subsystem applies a torque step. Edit its Step block to try 0.5 N·m or 1.5 N·m.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section--alt next">
+      <div class="wrap">
+        <a class="next__link" href="autonomous-slam-explorer.html">
+          <span class="next__label">Back to the featured project</span>
+          <span class="next__name">Autonomous SLAM Explorer</span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="foot dark">
+    <div class="wrap foot__bar"><span class="nav__mark" aria-hidden="true"></span><span>© 2026 Anirudh Amin</span><a href="#top">Back to top</a></div>
+  </footer>
+
+  <dialog class="viewer" id="viewer" aria-label="Enlarged image">
+    <img class="viewer__img" alt="">
+    <div class="viewer__bar">
+      <p class="viewer__cap"></p>
+      <button class="viewer__close" type="button">Close</button>
+    </div>
+  </dialog>
+
+  <script src="../script.js"></script>
+</body>
+</html>

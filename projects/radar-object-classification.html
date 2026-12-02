@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Radar Object Classification | Anirudh Amin</title>
+  <meta name="description" content="Classifying individual radar detections into 12 kinds of road user on the RadarScenes dataset. A Random Forest reaches 94.5% accuracy, against 68.6% for an SVM on the same features.">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffffff'/%3E%3Crect x='12' y='5' width='8' height='7' fill='%23fff200'/%3E%3Crect x='12' y='12' width='8' height='15' fill='%23da291c'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body id="top">
+
+  <header class="nav">
+    <div class="nav__bar">
+      <a class="nav__brand" href="../index.html" aria-label="Anirudh Amin, home"><span class="nav__mark" aria-hidden="true"></span><span class="nav__name">Anirudh Amin</span></a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      <ul class="nav__links" id="menu">
+        <li><a class="nav__link" href="../index.html#rover">Rover</a></li>
+        <li><a class="nav__link" href="../index.html#projects">Projects</a></li>
+        <li><a class="nav__link" href="../index.html#experience">Experience</a></li>
+        <li><a class="nav__link" href="../index.html#skills">Skills</a></li>
+        <li><a class="nav__link" href="../index.html#contact">Contact</a></li>
+      </ul>
+      <a class="nav__aside" href="../assets/Anirudh-Amin-Resume.pdf">Resume</a>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="phead">
+      <div class="wrap">
+        <a class="crumb" href="../index.html#projects">All projects</a>
+        <div class="phead__grid">
+          <div>
+            <h1 class="title title--lg">Radar Object Classification</h1>
+            <p class="lede">What does a car's radar see? This project sorts individual radar detections into 12 kinds of road user. A Random Forest gets 94.5% of them right, and an SVM on the same features gets 68.6%.</p>
+            <div class="phead__actions">
+              <a class="btn btn--solid" href="https://github.com/anirudhamin10-dot/Radar_Object_Classification" target="_blank" rel="noopener">View code on GitHub</a>
+            </div>
+          </div>
+          <div class="phead__media panel">
+            <h2 class="sub">Random Forest against SVM</h2>
+            <div class="bars">
+              <div class="bars__group">
+                <p class="bars__metric">Accuracy</p>
+                <div class="bar"><span class="bar__name">Random Forest</span><span class="bar__track" aria-hidden="true"><span class="bar__fill" style="--v: 94.52"></span></span><span class="bar__val">94.52%</span></div>
+                <div class="bar bar--alt"><span class="bar__name">SVM</span><span class="bar__track" aria-hidden="true"><span class="bar__fill" style="--v: 68.60"></span></span><span class="bar__val">68.60%</span></div>
+              </div>
+              <div class="bars__group">
+                <p class="bars__metric">Precision</p>
+                <div class="bar"><span class="bar__name">Random Forest</span><span class="bar__track" aria-hidden="true"><span class="bar__fill" style="--v: 94.52"></span></span><span class="bar__val">94.52%</span></div>
+                <div class="bar bar--alt"><span class="bar__name">SVM</span><span class="bar__track" aria-hidden="true"><span class="bar__fill" style="--v: 72.16"></span></span><span class="bar__val">72.16%</span></div>
+              </div>
+              <div class="bars__group">
+                <p class="bars__metric">Recall</p>
+                <div class="bar"><span class="bar__name">Random Forest</span><span class="bar__track" aria-hidden="true"><span class="bar__fill" style="--v: 94.52"></span></span><span class="bar__val">94.52%</span></div>
+                <div class="bar bar--alt"><span class="bar__name">SVM</span><span class="bar__track" aria-hidden="true"><span class="bar__fill" style="--v: 68.60"></span></span><span class="bar__val">68.60%</span></div>
+              </div>
+              <div class="bars__group">
+                <p class="bars__metric">F1-score</p>
+                <div class="bar"><span class="bar__name">Random Forest</span><span class="bar__track" aria-hidden="true"><span class="bar__fill" style="--v: 94.51"></span></span><span class="bar__val">94.51%</span></div>
+                <div class="bar bar--alt"><span class="bar__name">SVM</span><span class="bar__track" aria-hidden="true"><span class="bar__fill" style="--v: 69.29"></span></span><span class="bar__val">69.29%</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt">
+      <div class="wrap">
+        <h2 class="title">The setup</h2>
+        <dl class="spec">
+          <div class="spec__row"><dt>Data</dt><dd>RadarScenes, 158 recorded driving sequences of automotive radar detections</dd></div>
+          <div class="spec__row"><dt>Task</dt><dd>Label each detection as car, large vehicle, truck, bus, train, bicycle, motorcycle, pedestrian, pedestrian group, animal, other dynamic, or static</dd></div>
+          <div class="spec__row"><dt>Features</dt><dd>15 per detection: position, radial velocity, its ego-motion-compensated version, radar cross-section, and derived values such as range, azimuth, and velocity difference</dd></div>
+          <div class="spec__row"><dt>Models</dt><dd>Random Forest (200 trees, depth 20) and an RBF SVM, both with balanced class weights</dd></div>
+          <div class="spec__row"><dt>Evaluation</dt><dd>A stratified 70/30 split of detections, giving 31,590 test detections. The split is random across detections, not across sequences.</dd></div>
+          <div class="spec__row"><dt>Tools</dt><dd>Python, scikit-learn, h5py, pandas, and NumPy</dd></div>
+          <div class="spec__row"><dt>Runtime</dt><dd>About 1 minute for 5 sequences and 6 to 7 minutes for all 158, in under 1 GB of memory, on a Ryzen 5 5600H laptop with 16 GB of RAM</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2 class="title">Results by class</h2>
+        <p class="lede">F1-score for each class on the test split. Weighted over all classes, the forest scores 0.95 and the SVM 0.69.</p>
+        <div class="tbl-wrap" tabindex="0" role="region" aria-label="F1-score by class">
+          <table class="tbl">
+            <thead>
+              <tr><th scope="col">Class</th><th scope="col" class="num">Random Forest</th><th scope="col" class="num">SVM</th><th scope="col" class="num">Test detections</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Car</th><td class="num">0.98</td><td class="num">0.83</td><td class="num">3,000</td></tr>
+              <tr><th scope="row">Truck</th><td class="num">0.98</td><td class="num">0.81</td><td class="num">3,000</td></tr>
+              <tr><th scope="row">Other dynamic</th><td class="num">0.97</td><td class="num">0.74</td><td class="num">3,000</td></tr>
+              <tr><th scope="row">Static</th><td class="num">0.97</td><td class="num">0.85</td><td class="num">3,000</td></tr>
+              <tr><th scope="row">Bus</th><td class="num">0.96</td><td class="num">0.83</td><td class="num">3,000</td></tr>
+              <tr><th scope="row">Large vehicle</th><td class="num">0.96</td><td class="num">0.77</td><td class="num">3,000</td></tr>
+              <tr><th scope="row">Motorcycle</th><td class="num">0.94</td><td class="num">0.51</td><td class="num">2,707</td></tr>
+              <tr><th scope="row">Train</th><td class="num">0.94</td><td class="num">0.73</td><td class="num">1,735</td></tr>
+              <tr><th scope="row">Bicycle</th><td class="num">0.93</td><td class="num">0.56</td><td class="num">3,000</td></tr>
+              <tr><th scope="row">Pedestrian</th><td class="num">0.89</td><td class="num">0.49</td><td class="num">3,000</td></tr>
+              <tr><th scope="row">Pedestrian group</th><td class="num">0.89</td><td class="num">0.52</td><td class="num">3,000</td></tr>
+              <tr><th scope="row">Animal</th><td class="num">0.82</td><td class="num">0.15</td><td class="num">148</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="prose">The forest's weakest spots are the classes that look alike to a radar. Single pedestrians and pedestrian groups are mistaken for each other in 170 and 188 detections, and animals, with only 148 test detections, score lowest at 0.82. The SVM has the same trouble at a larger scale. It finds most animals but labels so many other things as animals that its precision for that class is 0.08.</p>
+
+        <div class="figs">
+          <figure class="fig fig--full">
+            <button class="fig__open" type="button">
+              <img src="../assets/projects/radar-confusion-rf.png" width="1500" height="1301" loading="lazy" alt="Confusion matrix for the Random Forest across 12 classes, with strong values along the diagonal and the largest errors between pedestrian and pedestrian group.">
+            </button>
+            <figcaption>Confusion matrix for the Random Forest. Click to enlarge.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt">
+      <div class="wrap">
+        <h2 class="title">What the forest looks at</h2>
+        <p class="lede">The ten features it relied on most, by share of total importance.</p>
+        <div class="tbl-wrap" tabindex="0" role="region" aria-label="Top features by importance">
+          <table class="tbl">
+            <thead>
+              <tr><th scope="col">Feature</th><th scope="col">Meaning</th><th scope="col" class="num">Importance</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">y</th><td>Lateral position of the detection</td><td class="num">13.9%</td></tr>
+              <tr><th scope="row">vr_comp</th><td>Radial velocity after ego-motion compensation</td><td class="num">13.6%</td></tr>
+              <tr><th scope="row">vel_diff</th><td>Difference between raw and compensated radial velocity</td><td class="num">11.5%</td></tr>
+              <tr><th scope="row">azimuth</th><td>Angle of the detection from the sensor</td><td class="num">9.1%</td></tr>
+              <tr><th scope="row">vr</th><td>Raw radial velocity</td><td class="num">9.1%</td></tr>
+              <tr><th scope="row">azimuth_vel</th><td>Azimuth multiplied by radial velocity</td><td class="num">7.3%</td></tr>
+              <tr><th scope="row">x</th><td>Longitudinal position of the detection</td><td class="num">6.2%</td></tr>
+              <tr><th scope="row">range_sq</th><td>Squared distance from the sensor</td><td class="num">6.0%</td></tr>
+              <tr><th scope="row">range</th><td>Distance from the sensor</td><td class="num">5.7%</td></tr>
+              <tr><th scope="row">spatial_vel</th><td>Distance multiplied by radial speed</td><td class="num">5.0%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section next">
+      <div class="wrap">
+        <a class="next__link" href="esc-simulink-model.html">
+          <span class="next__label">Next project</span>
+          <span class="next__name">ESC Simulink Model</span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="foot dark">
+    <div class="wrap foot__bar"><span class="nav__mark" aria-hidden="true"></span><span>© 2026 Anirudh Amin</span><a href="#top">Back to top</a></div>
+  </footer>
+
+  <dialog class="viewer" id="viewer" aria-label="Enlarged image">
+    <img class="viewer__img" alt="">
+    <div class="viewer__bar">
+      <p class="viewer__cap"></p>
+      <button class="viewer__close" type="button">Close</button>
+    </div>
+  </dialog>
+
+  <script src="../script.js"></script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Split AC Fault Detection | Anirudh Amin</title>
+  <meta name="description" content="A low-cost way to catch faults in a 1.5-ton split AC: a data logger built for the real unit, a physics-based fault simulator, and a 2 KB neural network that runs on an ESP32.">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffffff'/%3E%3Crect x='12' y='5' width='8' height='7' fill='%23fff200'/%3E%3Crect x='12' y='12' width='8' height='15' fill='%23da291c'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body id="top">
+
+  <header class="nav">
+    <div class="nav__bar">
+      <a class="nav__brand" href="../index.html" aria-label="Anirudh Amin, home"><span class="nav__mark" aria-hidden="true"></span><span class="nav__name">Anirudh Amin</span></a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      <ul class="nav__links" id="menu">
+        <li><a class="nav__link" href="../index.html#rover">Rover</a></li>
+        <li><a class="nav__link" href="../index.html#projects">Projects</a></li>
+        <li><a class="nav__link" href="../index.html#experience">Experience</a></li>
+        <li><a class="nav__link" href="../index.html#skills">Skills</a></li>
+        <li><a class="nav__link" href="../index.html#contact">Contact</a></li>
+      </ul>
+      <a class="nav__aside" href="../assets/Anirudh-Amin-Resume.pdf">Resume</a>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="phead">
+      <div class="wrap">
+        <a class="crumb" href="../index.html#projects">All projects</a>
+        <div class="phead__grid">
+          <div>
+            <h1 class="title title--lg">Split AC Fault Detection</h1>
+            <p class="lede">A low-cost way to catch faults in a 1.5-ton split AC. A data logger collects readings from the real unit, a refrigeration-cycle simulator built in MATLAB Simscape Fluids supplies the faults too risky to cause, and a 2 KB neural network runs on an ESP32.</p>
+            <div class="phead__actions">
+              <a class="btn btn--solid" href="https://github.com/anirudhamin10-dot/Data-Logger-for-split-AC-system" target="_blank" rel="noopener">Data logger code on GitHub</a>
+            </div>
+          </div>
+          <div class="phead__media">
+            <img src="../assets/projects/ac-logger.jpg" width="1482" height="1100" alt="The data logger in a cardboard box: an ESP32 on a screw-terminal board with an MPU6050, an OLED, and a microSD module, beside an STM32 Blue Pill on perfboard.">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt">
+      <div class="wrap">
+        <h2 class="title">The data logger</h2>
+        <p class="lede">The one part already built and tested on a real AC. An STM32 samples the current sensor, an outdoor ESP32 logs everything to an SD card, and an indoor ESP32 sends air readings over ESP-NOW.</p>
+        <dl class="spec">
+          <div class="spec__row"><dt>Current</dt><dd>STM32F103 samples the compressor current at 30 kHz with a timer-triggered ADC and DMA, then streams the raw samples to the ESP32 over UART at 1 Mbaud in CRC-16 protected frames</dd></div>
+          <div class="spec__row"><dt>Temperatures</dt><dd>Three DS18B20 probes: liquid line, suction line, and ambient air</dd></div>
+          <div class="spec__row"><dt>Vibration</dt><dd>MPU6050 on the compressor shell, reported as an RMS value for each one-second window</dd></div>
+          <div class="spec__row"><dt>Indoor air</dt><dd>The indoor ESP32 reads two DHT22 sensors for supply and return air and sends them over ESP-NOW</dd></div>
+          <div class="spec__row"><dt>Logging</dt><dd>The outdoor ESP32 writes CSV rows to a microSD card</dd></div>
+          <div class="spec__row"><dt>Display</dt><dd>An OLED on the outdoor ESP32</dd></div>
+          <div class="spec__row"><dt>Checks</dt><dd>Current accurate to ±50 mA on a known load, and the temperature probes calibrated in ice water</dd></div>
+          <div class="spec__row"><dt>Frame checks</dt><dd>Each 73-byte frame carries a sequence number, so lost frames are counted, plus flags for ADC clipping and overrun</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2 class="title">Why simulate</h2>
+        <p class="prose">The first attempt was an SVM trained on a public dataset of one 18,000 BTU air conditioner, using current signatures. It scored 100% on held-out windows of that data. On my lab AC, it put 33 of 58 windows (56.9%) into a single class, so the model did not transfer cleanly from one machine to another.</p>
+        <p class="prose">There were also no faulted units to learn from, and refrigerant faults can't safely be caused on a real AC. So the project changed course in three ways. The faults came from a physics-based simulator instead of real hardware. The signals became slow and cheap: pipe temperatures, power, and air temperature and humidity every 5 seconds. And the model shrank to a tiny neural network that fits on an ESP32 beside the AC instead of needing a PC or the cloud.</p>
+      </div>
+    </section>
+
+    <section class="section section--alt">
+      <div class="wrap">
+        <h2 class="title">The simulator</h2>
+        <ul class="stats">
+          <li class="stat"><strong>340</strong><span>virtual units: 300 on R32, plus 40 on R410A held out</span></li>
+          <li class="stat"><strong>2,697</strong><span>simulated runs</span></li>
+          <li class="stat"><strong>6</strong><span>fault types, plus double faults</span></li>
+          <li class="stat"><strong>5 s</strong><span>sample interval, 20 minutes per run</span></li>
+        </ul>
+        <p class="prose">It is a MATLAB Simscape Fluids model of a 1.5-ton, fixed-speed, capillary-tube AC, adapted from the MathWorks refrigeration-cycle example. Refrigerant property tables for R32 and R410A were generated with CoolProp, and the runs were executed in parallel with the Parallel Computing Toolbox. For each run the solver settles on evaporating and condensing temperature and how much of each coil is superheated or subcooled. Charge faults come from a refrigerant-inventory balance, so charge is a physical quantity. Faults change physical parameters only; superheat, subcooling, temperatures, and power come out of the solver and are never set by hand. Solver failures (23 of them) are logged rather than hidden.</p>
+        <p class="prose">Each run produces a 20-minute series sampled every 5 seconds. Every simulated sensor then adds its own bias, lag, noise, and quantisation, so the classifier never sees perfect values. The classifier is a scikit-learn network trained on windowed features, with every split made by virtual unit rather than by window.</p>
+
+        <div class="tbl-wrap" tabindex="0" role="region" aria-label="How each fault is injected">
+          <table class="tbl">
+            <thead>
+              <tr><th scope="col">Fault</th><th scope="col">What changes in the model</th><th scope="col">At full severity</th><th scope="col">What the solver produces</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Evaporator airflow</th><td>Indoor air flow</td><td>Air flow down 60%</td><td>Evaporating temperature, superheat, and capacity fall</td></tr>
+              <tr><th scope="row">Condenser fouling</th><td>Outdoor air flow and coil UA</td><td>Flow down 50%, UA down 30%</td><td>Condensing temperature and power rise</td></tr>
+              <tr><th scope="row">Undercharge</th><td>Total refrigerant charge</td><td>Charge down 40%</td><td>Superheat rises and subcooling falls to zero</td></tr>
+              <tr><th scope="row">Overcharge</th><td>Total refrigerant charge</td><td>Charge up 30%</td><td>Subcooling rises and superheat falls to zero</td></tr>
+              <tr><th scope="row">Restriction</th><td>Capillary or liquid-line flow coefficient</td><td>Coefficient down 50%</td><td>Evaporating temperature falls and superheat rises</td></tr>
+              <tr><th scope="row">Compressor valve leak</th><td>Volumetric and isentropic efficiency</td><td>Down 35% and 15%</td><td>Evaporating temperature rises, power and capacity fall</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="prose">Severity scales each change from 0 to 1. Healthy units vary too, with charge within ±5% and coil and filter loading from 0 to 8%. The injected percentages are engineering assumptions.</p>
+
+        <div class="figs">
+          <figure class="fig fig--full">
+            <button class="fig__open" type="button">
+              <img src="../assets/projects/ac-sim-trends.png" width="1540" height="770" loading="lazy" alt="Six small charts of simulated superheat, subcooling, COP, capacity, condensing temperature, and evaporating temperature against fault severity for six fault types.">
+            </button>
+            <figcaption>Simulated fault trends against severity. These are simulated, not hardware evidence.</figcaption>
+          </figure>
+        </div>
+        <p class="prose">The trends match the qualitative patterns in published work, but they were checked only qualitatively and nothing was fitted to published data. Valve leakage and overcharge can make the simulated COP rise, where lab studies generally show it falling. That artefact is listed in the data card.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2 class="title">What it can detect</h2>
+        <p class="lede">Measured on simulated data, with cross-validation across virtual units and the 20-feature sensor set that runs on the ESP32. Pipe temperatures carry most of the diagnostic information, and sensors beyond the deployed set did not help.</p>
+        <div class="tbl-wrap" tabindex="0" role="region" aria-label="Detection limits by fault">
+          <table class="tbl">
+            <thead>
+              <tr><th scope="col">Fault</th><th scope="col">Reliably detected from (about 75% of windows)</th><th scope="col" class="num">Detected at moderate severity</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Restriction</th><td>Flow coefficient down 5 to 10%</td><td class="num">100%</td></tr>
+              <tr><th scope="row">Compressor valve leak</th><td>Volumetric efficiency down 7 to 14%</td><td class="num">100%</td></tr>
+              <tr><th scope="row">Undercharge</th><td>Charge down 8 to 16%</td><td class="num">100%</td></tr>
+              <tr><th scope="row">Evaporator airflow</th><td>Air flow down 12 to 24%</td><td class="num">100%</td></tr>
+              <tr><th scope="row">Condenser fouling</th><td>Air flow down 20 to 35% (UA down 12 to 21%)</td><td class="num">99%</td></tr>
+              <tr><th scope="row">Overcharge</th><td>Charge up 12 to 21%</td><td class="num">97%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="prose">Moderate severity means 0.4 to 0.7 on the scale. The harder parts are worth saying plainly. Naming the exact fault is right only 56 to 78% of the time across all severities, because faults overlap with normal variation. About one in four healthy windows is also flagged. Accuracy drops by about 8 points on a refrigerant the model has not seen. Seven-class balanced accuracy was 0.67 with pipe temperatures, power, and air sensors, against 0.40 with power and air alone.</p>
+
+        <h3 class="sub" style="margin-top: clamp(48px, 7vw, 80px);">Faults outside the simulation</h3>
+        <dl class="spec">
+          <div class="spec__row"><dt>Locked rotor</dt><dd>A threshold on compressor current, since a locked motor draws a huge spike. A rule only, not yet tested on a real stalled compressor.</dd></div>
+          <div class="spec__row"><dt>Abnormal vibration</dt><dd>Compressor vibration RMS compared with the unit's own healthy baseline. A rule only, and it needs a nominal value for each unit type.</dd></div>
+          <div class="spec__row"><dt>Capacitor loss</dt><dd>The SVM from the first evaluation, which scored 100% on the public dataset but gave mixed results on our lab AC. It needs retraining per unit.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section section--alt">
+      <div class="wrap">
+        <h2 class="title">On the ESP32</h2>
+        <ul class="stats">
+          <li class="stat"><strong>455</strong><span>parameters in a 20-16-7 network</span></li>
+          <li class="stat"><strong>2 KB</strong><span>of flash as float32</span></li>
+          <li class="stat"><strong>430</strong><span>multiply-adds per prediction</span></li>
+          <li class="stat"><strong>1 in 5 min</strong><span>one decision per window</span></li>
+        </ul>
+        <p class="prose">The model fits in well under one percent of the ESP32's memory, and a decision every five minutes leaves compute nowhere near a limit. It was exported as plain C and reproduced the trained model's predictions on 200 of 200 held-out test vectors on a PC. On the ESP32 itself, signals from a second microcontroller standing in for the sensors gave the expected outputs.</p>
+        <p class="prose"><strong>This was a functional test with emulated inputs, not a test on a live air conditioner.</strong> The 40-microsecond time per prediction is an estimate.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2 class="title">Limits</h2>
+        <ul class="list" style="max-width: 66ch;">
+          <li>Every detection result comes from simulated data, so it says nothing yet about real hardware.</li>
+          <li>The ESP32 was tested with emulated inputs, not on a live AC.</li>
+          <li>The simulator's parameters are engineering assumptions, and its trends were checked only qualitatively.</li>
+          <li>Some faults need retraining for each unit type, and an unknown refrigerant costs accuracy.</li>
+          <li>The model covers one architecture: fixed speed, capillary tube, 1.5 ton.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section--alt next">
+      <div class="wrap">
+        <a class="next__link" href="radar-object-classification.html">
+          <span class="next__label">Next project</span>
+          <span class="next__name">Radar Object Classification</span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="foot dark">
+    <div class="wrap foot__bar"><span class="nav__mark" aria-hidden="true"></span><span>© 2026 Anirudh Amin</span><a href="#top">Back to top</a></div>
+  </footer>
+
+  <dialog class="viewer" id="viewer" aria-label="Enlarged image">
+    <img class="viewer__img" alt="">
+    <div class="viewer__bar">
+      <p class="viewer__cap"></p>
+      <button class="viewer__close" type="button">Close</button>
+    </div>
+  </dialog>
+
+  <script src="../script.js"></script>
+</body>
+</html>

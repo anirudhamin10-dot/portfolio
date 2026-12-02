@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anirudh Amin | Electronics and embedded systems</title>
+  <meta name="description" content="Anirudh Amin, electronics and communication engineering student at IIIT Sri City. Embedded systems, sensing and control projects.">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta property="og:title" content="Anirudh Amin | Electronics and embedded systems">
+  <meta property="og:description" content="Embedded systems, sensing and control projects by Anirudh Amin.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/hero-pc.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffffff'/%3E%3Crect x='12' y='5' width='8' height='7' fill='%23fff200'/%3E%3Crect x='12' y='12' width='8' height='15' fill='%23da291c'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add("is-loading");</script>
+</head>
+<body id="top">
+
+  <div class="loader" aria-hidden="true">
+    <span class="loader__mark"></span>
+    <span class="loader__name">Anirudh Amin</span>
+  </div>
+
+  <header class="nav">
+    <div class="nav__bar">
+      <a class="nav__brand" href="#top" aria-label="Anirudh Amin, back to top"><span class="nav__mark" aria-hidden="true"></span><span class="nav__name">Anirudh Amin</span></a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      <ul class="nav__links" id="menu">
+        <li><a class="nav__link" href="#rover">Rover</a></li>
+        <li><a class="nav__link" href="#projects">Projects</a></li>
+        <li><a class="nav__link" href="#experience">Experience</a></li>
+        <li><a class="nav__link" href="#skills">Skills</a></li>
+        <li><a class="nav__link" href="#contact">Contact</a></li>
+      </ul>
+      <a class="nav__aside" href="assets/Anirudh-Amin-Resume.pdf">Resume</a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Hero -->
+    <section class="hero dark">
+      <figure class="hero__media">
+        <img src="assets/hero-pc.jpg" width="1100" height="1461" fetchpriority="high" alt="Inside my custom gaming PC: a Ryzen processor in an orange and black AM4 motherboard, with red memory modules and an NVMe drive.">
+        <figcaption>Ryzen 5 3600 on a B450, my first build</figcaption>
+      </figure>
+      <div class="wrap hero__inner">
+        <div class="hero__copy">
+          <p class="eyebrow hero__eyebrow"><img class="portrait" src="assets/portrait.jpg" width="400" height="400" alt="Portrait of Anirudh Amin."><span class="hero__tags"><span>Electronics and embedded systems</span><span class="hero__tag-red">Automotive enthusiast</span></span></p>
+          <h1 class="hero__name">
+            <span class="hero__line"><span>Anirudh</span></span>
+            <span class="hero__line"><span>Amin</span></span>
+          </h1>
+          <div class="hero__actions">
+            <a class="btn btn--line" href="#rover">Latest project</a>
+            <a class="btn btn--line" href="assets/Anirudh-Amin-Resume.pdf">Download resume</a>
+          </div>
+        </div>
+      </div>
+      <ul class="hero__facts wrap">
+        <li><span>Education</span>B.Tech, Electronics and Communication, IIIT Sri City, 2027</li>
+        <li><span>Internship</span>Ex-intern, Design and Development, AVIRATA Defence Systems, 2026</li>
+        <li><span>Award</span>1st place, Electroforge Hackathon, Utkrishta 2024</li>
+      </ul>
+    </section>
+
+    <!-- Featured: latest project -->
+    <section class="section section--alt" id="rover">
+      <div class="wrap">
+        <div class="edm-head">
+          <h2 class="title">Autonomous SLAM Explorer</h2>
+          <div>
+            <p class="lede">A tracked rover that maps an unknown room with LiDAR and drives itself to any point you click.</p>
+            <p class="lede">SLAM, path planning, and obstacle avoidance all run in Python on a Raspberry Pi riding on the chassis. The map shows live on a desktop GUI, and the rover stops if that link goes quiet.</p>
+          </div>
+        </div>
+
+        <div class="feature">
+          <figure class="fig feature__fig">
+            <button class="fig__open" type="button">
+              <img src="assets/projects/rover.jpg" width="1400" height="1248" loading="lazy" alt="The tracked rover with a LiDAR unit on top, a Raspberry Pi on the deck, and two lamps at the front.">
+            </button>
+            <figcaption>The rover with its LiDAR, Raspberry Pi, and front lamps. Click to enlarge.</figcaption>
+          </figure>
+          <dl class="spec">
+            <div class="spec__row"><dt>Chassis</dt><dd>Waveshare UGV Beast, tracked skid-steer, about 2 kg</dd></div>
+            <div class="spec__row"><dt>Compute</dt><dd>Raspberry Pi 4B (8 GB) running Python 3.13 with numba</dd></div>
+            <div class="spec__row"><dt>LiDAR</dt><dd>YDLiDAR G4 at about 9.7 Hz, roughly 930 points per scan</dd></div>
+            <div class="spec__row"><dt>IMU</dt><dd>ICM-20948 on the driver board, blended with scan matching for heading</dd></div>
+          </dl>
+        </div>
+
+        <div class="block">
+          <h3 class="sub">Three phases</h3>
+          <ol class="steps">
+            <li>
+              <h4>Teleoperate and map</h4>
+              <p>Drive with an Xbox controller or keyboard while ICP-SLAM turns LiDAR scans into an occupancy grid on a live dashboard.</p>
+            </li>
+            <li>
+              <h4>Navigate on its own</h4>
+              <p>Click a point on the map and the rover plans an A* path and follows it with pure pursuit. Frontier exploration lets it map unexplored space by itself.</p>
+            </li>
+            <li>
+              <h4>Move everything onboard</h4>
+              <p>The full stack moves onto the Raspberry Pi. The PC becomes a viewer, and the rover stops if the link goes quiet.</p>
+            </li>
+          </ol>
+        </div>
+
+
+        <p class="more"><a class="go" href="projects/autonomous-slam-explorer.html">Read the full write-up<span class="go__dot" aria-hidden="true"></span></a></p>
+      </div>
+    </section>
+
+    <!-- Projects: each one opens on its own page -->
+    <section class="section section--flush" id="projects">
+      <div class="wrap">
+        <h2 class="title">Projects</h2>
+        <p class="lede">Each project opens on its own page with the full write-up.</p>
+      </div>
+      <ul class="tiles">
+        <li>
+          <a class="tile" href="projects/edm-hmi.html">
+            <img class="tile__img" src="assets/edm-hmi-count.jpg" width="1100" height="1076" loading="lazy" alt="The EDM monitoring unit's display showing a cycle count, event state, run and idle timers, and distance.">
+            <span class="tile__body">
+              <span class="tile__label">Internship, AVIRATA</span>
+              <h3 class="tile__title">EDM HMI</h3>
+              <span class="tile__text">A monitoring unit for an electrical discharge machine that counts cycles, logs them to SD, and shows live status on a screen and a web page.</span>
+              <span class="go">Discover<span class="go__dot" aria-hidden="true"></span></span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="tile" href="projects/split-ac-fault-detection.html">
+            <img class="tile__img" src="assets/projects/ac-logger.jpg" width="1482" height="1100" loading="lazy" alt="Data logger boards in a cardboard box.">
+            <span class="tile__body">
+              <span class="tile__label">Machine learning on ESP32</span>
+              <h3 class="tile__title">Split AC Fault Detection</h3>
+              <span class="tile__text">A data logger for a real split AC, a physics-based fault simulator, and a 2 KB neural network that runs on an ESP32.</span>
+              <span class="go">Discover<span class="go__dot" aria-hidden="true"></span></span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="tile tile--red" href="projects/radar-object-classification.html">
+            <span class="tile__stat" aria-hidden="true">94.5%</span>
+            <span class="tile__body">
+              <span class="tile__label">Radar perception</span>
+              <h3 class="tile__title">Radar Object Classification</h3>
+              <span class="tile__text">A Random Forest that sorts radar detections from RadarScenes into 12 kinds of road user at 94.5% accuracy, against 68.6% for an SVM.</span>
+              <span class="go">Discover<span class="go__dot" aria-hidden="true"></span></span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="tile tile--paper" href="projects/esc-simulink-model.html">
+            <span class="tile__diagram"><img src="assets/projects/esc-simulink-model.png" width="1494" height="494" loading="lazy" alt="Simulink model of the speed controller, gate driver, inverter, motor, and load."></span>
+            <span class="tile__body">
+              <span class="tile__label">Motor control</span>
+              <h3 class="tile__title">ESC Simulink Model</h3>
+              <span class="tile__text">A Simulink model of a brushless DC speed controller, built so the control loop can move straight onto an STM32.</span>
+              <span class="go">Discover<span class="go__dot" aria-hidden="true"></span></span>
+            </span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Smaller projects without their own page: a slider -->
+    <section class="section" id="more">
+      <div class="wrap">
+        <h2 class="title">More projects</h2>
+        <div class="slider" aria-roledescription="carousel" aria-label="More projects">
+          <button class="slider__arrow slider__arrow--prev" type="button" aria-label="Previous project"></button>
+          <ul class="slider__track">
+            <li class="slide" aria-roledescription="slide" aria-label="1 of 3">
+              <div class="slide__copy">
+                <h3>Anti-Pinch Power Windows</h3>
+                <p>An automotive safety system for power windows. The logic checks that both switches close together at the top boundary, and rolls the window down at once when a single switch fires because something is in the way.</p>
+                <p class="slide__tags">Automotive safety, switch logic</p>
+              </div>
+              <div class="slide__art slide__art--dark" aria-hidden="true"><span>01</span><em>Automotive</em></div>
+            </li>
+            <li class="slide" aria-roledescription="slide" aria-label="2 of 3">
+              <div class="slide__copy">
+                <h3>Custom Gaming PC</h3>
+                <p>I built my first gaming PC at 14, after spending two months helping out at a computer repair shop. It runs a Ryzen 5 3600 on a Gigabyte B450 board with 16 GB of DDR4, a 512 GB WD Blue NVMe drive, a 1 TB WD Blue hard drive, an ROG Strix RX 570 graphics card, and a 500 W power supply.</p>
+                <p class="slide__tags">PC hardware, assembly, troubleshooting</p>
+              </div>
+              <div class="slide__art slide__art--red" aria-hidden="true"><span>02</span><em>Hardware</em></div>
+            </li>
+            <li class="slide" aria-roledescription="slide" aria-label="3 of 3">
+              <div class="slide__copy">
+                <h3>IoT Street Lamp Control</h3>
+                <p>A power-saving street lamp that adjusts its brightness to the ambient light. It detects faulty lamps and reports power consumption to a custom mobile app.</p>
+                <p class="slide__tags">IoT, ambient light sensing, mobile app</p>
+              </div>
+              <div class="slide__art slide__art--yellow" aria-hidden="true"><span>03</span><em>IoT</em></div>
+            </li>
+          </ul>
+          <button class="slider__arrow slider__arrow--next" type="button" aria-label="Next project"></button>
+          <div class="slider__foot">
+            <div class="slider__dots"></div>
+            <a class="slider__all" href="https://github.com/anirudhamin10-dot" target="_blank" rel="noopener">All code on GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section class="section section--alt" id="experience">
+      <div class="wrap">
+        <h2 class="title">Experience</h2>
+        <ol class="timeline">
+          <li class="job">
+            <p class="job__when">May to July 2026<br>Bengaluru, India</p>
+            <div>
+              <h3>AVIRATA Defence Systems</h3>
+              <p class="job__role">Intern, Design and Development</p>
+              <ul>
+                <li>Designed a Human-Machine Interface device with a custom UI in EEZ Studio for an electrical discharge machine. It tracks real-time machine status, uptime, and cycle count, and keeps its data logs and telemetry across power cycles.</li>
+                <li>Documented system wiring schematics and pinouts to standardize assembly on production lines.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="job">
+            <p class="job__when">July to August 2025<br>Mangaluru, India</p>
+            <div>
+              <h3>Mangalore Chemicals and Fertilisers</h3>
+              <p class="job__role">Intern, Process Control and Instrumentation</p>
+              <ul>
+                <li>Analyzed how control systems, electronic sensors, and actuators are used in making chemicals and fertilisers.</li>
+                <li>Studied the working principles, signal conversion, and industrial uses of transducers and industrial transmitters.</li>
+                <li>Monitored plant operations run through DCS, PLC, and SCADA control architectures.</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Skills, education, achievements -->
+    <section class="section" id="skills">
+      <div class="wrap">
+        <h2 class="title">Skills</h2>
+        <div class="skills">
+          <div>
+            <h3 class="sub">Programming</h3>
+            <ul class="list">
+              <li>C</li>
+              <li>C++</li>
+              <li>Embedded C/C++</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="sub">Hardware</h3>
+            <ul class="list">
+              <li>STM32</li>
+              <li>Raspberry Pi</li>
+              <li>ESP32 and ESP8266</li>
+              <li>Arduino</li>
+              <li>Sensors and actuators</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="sub">Software and tools</h3>
+            <ul class="list">
+              <li>STM32CubeIDE</li>
+              <li>MATLAB, Simulink, and Simscape</li>
+              <li>Arduino IDE</li>
+              <li>LTSpice</li>
+              <li>EEZ Studio</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pair">
+          <div>
+            <h3 class="sub">Education</h3>
+            <div class="entry">
+              <strong>B.Tech in Electronics and Communication Engineering</strong>
+              <span>Indian Institute of Information Technology Sri City, 2023 to 2027</span>
+            </div>
+            <div class="entry">
+              <strong>Lourdes Central School (CBSE), Mangaluru</strong>
+              <span>Class XII: 91% (2022). Class X: 87% (2020).</span>
+            </div>
+          </div>
+          <div>
+            <h3 class="sub">Achievements</h3>
+            <div class="entry">
+              <strong>1st place, Electroforge Hackathon</strong>
+              <span>Utkrishta 2024, IIIT Sri City</span>
+            </div>
+            <div class="entry">
+              <strong>Finalist, Idea Verse '26 Innovation Challenge</strong>
+              <span>Abhisarga 2026, in collaboration with Tabhi Groups, Pranik, Miraee, and Aarna</span>
+            </div>
+            <div class="entry">
+              <strong>Languages</strong>
+              <span>English, Hindi, Kannada, Tulu</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section dark" id="contact">
+      <div class="wrap">
+        <h2 class="title">Contact</h2>
+        <p class="lede">For internships, projects, or questions about my work, send me an email.</p>
+        <a class="mail" href="mailto:anirudh.amin10@gmail.com">anirudh.amin10@gmail.com</a>
+        <div class="links">
+          <a class="btn btn--solid" href="assets/Anirudh-Amin-Resume.pdf">Download resume</a>
+          <a class="btn btn--line" href="https://linkedin.com/in/anirudh-amin-0a5117339" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn btn--line" href="https://github.com/anirudhamin10-dot" target="_blank" rel="noopener">GitHub</a>
+        </div>
+        <p class="where">Based in Mangaluru, India.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="foot dark">
+    <div class="wrap foot__bar"><span class="nav__mark" aria-hidden="true"></span><span>© 2026 Anirudh Amin</span><a href="#top">Back to top</a></div>
+  </footer>
+
+  <dialog class="viewer" id="viewer" aria-label="Enlarged image">
+    <img class="viewer__img" alt="">
+    <div class="viewer__bar">
+      <p class="viewer__cap"></p>
+      <button class="viewer__close" type="button">Close</button>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
