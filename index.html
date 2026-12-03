@@ -90,22 +90,30 @@
           </dl>
         </div>
 
-        <div class="block">
-          <h3 class="sub">Three phases</h3>
-          <ol class="steps">
-            <li>
-              <h4>Teleoperate and map</h4>
-              <p>Drive with an Xbox controller or keyboard while ICP-SLAM turns LiDAR scans into an occupancy grid on a live dashboard.</p>
-            </li>
-            <li>
-              <h4>Navigate on its own</h4>
-              <p>Click a point on the map and the rover plans an A* path and follows it with pure pursuit. Frontier exploration lets it map unexplored space by itself.</p>
-            </li>
-            <li>
-              <h4>Move everything onboard</h4>
-              <p>The full stack moves onto the Raspberry Pi. The PC becomes a viewer, and the rover stops if the link goes quiet.</p>
-            </li>
-          </ol>
+        <div class="demo-split">
+          <div class="demo-split__text">
+            <h3 class="sub">Three phases</h3>
+            <ol class="steps">
+              <li>
+                <h4>Teleoperate and map</h4>
+                <p>Drive with an Xbox controller or keyboard while ICP-SLAM turns LiDAR scans into an occupancy grid on a live dashboard.</p>
+              </li>
+              <li>
+                <h4>Navigate on its own</h4>
+                <p>Click a point on the map and the rover plans an A* path and follows it with pure pursuit. Frontier exploration lets it map unexplored space by itself.</p>
+              </li>
+              <li>
+                <h4>Move everything onboard</h4>
+                <p>The full stack moves onto the Raspberry Pi. The PC becomes a viewer, and the rover stops if the link goes quiet.</p>
+              </li>
+            </ol>
+          </div>
+          <figure class="fig demo">
+            <video class="demo__video" muted loop playsinline preload="metadata" poster="assets/projects/rover.jpg" aria-label="The rover building a map of a room and driving to a clicked goal">
+              <source src="assets/projects/slam-demo.mp4" type="video/mp4">
+            </video>
+            <figcaption>The rover mapping a room and driving to a clicked goal.</figcaption>
+          </figure>
         </div>
 
 
@@ -337,5 +345,20 @@
   </dialog>
 
   <script src="script.js"></script>
+  <script>
+    /* Play the demo video only while it is on screen; pause it when it scrolls away. */
+    (function () {
+      var v = document.querySelector('.demo__video');
+      if (!v) return;
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce) { v.controls = true; return; }   /* no autoplay: let the visitor press play */
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+          else v.pause();
+        });
+      }, { threshold: 0.35 }).observe(v);
+    })();
+  </script>
 </body>
 </html>

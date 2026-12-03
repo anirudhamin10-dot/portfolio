@@ -1241,3 +1241,89 @@ a:hover > .tile__body .go__dot::after { transform: translate(-40%, -50%) rotate(
   .js .reveal { opacity: 1; transform: none; }
   .is-loading .loader { display: none; }
 }
+
+/* Rover section: steps on the left, portrait (9:16) demo video on the right */
+.demo-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 340px);
+  gap: clamp(32px, 6vw, 88px);
+  align-items: start;
+  margin-top: clamp(64px, 8vw, 104px);
+}
+.demo-split__text .steps { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+.demo-split .demo { margin: 0; }
+.demo__video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  background: #000;
+  border: 1px solid var(--line);
+}
+@media (min-width: 861px) {
+  .demo-split .demo { position: sticky; top: 96px; }
+}
+@media (max-width: 860px) {
+  .demo-split { grid-template-columns: minmax(0, 1fr); }
+  .demo-split .demo { max-width: 340px; width: 100%; margin-inline: auto; }
+}
+
+/* Portrait (9:16) video in a project header, with a version tag */
+.phead__media--video {
+  position: relative;
+  max-width: min(320px, calc(70vh * 9 / 16));
+}
+.phead__video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  background: #000;
+}
+.phead__tag {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 6px 10px;
+  background: #fff200;
+  color: #0a0a0a;
+  font-stretch: var(--wide);
+  font-weight: 600;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+@media (max-width: 960px) {
+  .phead__media--video { max-width: 320px; }
+}
+
+/* Desktop: the portrait video runs full height down the right edge of the header */
+@media (min-width: 961px) {
+  .phead--video {
+    --video-w: calc((100svh - var(--nav-h)) * 9 / 16);
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .phead--video > .wrap {
+    width: 100%;
+    padding-right: calc(var(--video-w) + 48px);
+  }
+  .phead--video .phead__media--video {
+    position: absolute;
+    top: var(--nav-h);
+    right: 0;
+    bottom: 0;
+    width: var(--video-w);
+    max-width: none;
+    justify-self: auto;
+  }
+  .phead--video .phead__video {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    object-fit: cover;
+  }
+}
