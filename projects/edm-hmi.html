@@ -28,7 +28,7 @@
 
   <main>
 
-    <section class="phead">
+    <section class="phead phead--video">
       <div class="wrap">
         <a class="crumb" href="../index.html#projects">All projects</a>
         <div class="phead__grid">
@@ -36,8 +36,11 @@
             <h1 class="title title--lg">EDM HMI</h1>
             <p class="lede">A self-contained monitoring unit for an electrical discharge machine (EDM), designed during my internship at AVIRATA Defence Systems. It watches the machine with a distance sensor, counts finished cycles, logs each one with a timestamp, and shows live status on a screen and a web page.</p>
           </div>
-          <div class="phead__media">
-            <img src="../assets/edm-display.jpg" width="720" height="679" alt="The unit's display showing a cycle count of 0003, event state, run and idle timers, and distance in millimetres.">
+          <div class="phead__media phead__media--video">
+            <video class="phead__video" muted loop playsinline preload="metadata" poster="../assets/edm-display.jpg" aria-label="The EDM monitoring unit running, version 0.5">
+              <source src="../assets/edm-hmi-v0.5.mp4" type="video/mp4">
+            </video>
+            <span class="phead__tag">Version 0.5</span>
           </div>
         </div>
       </div>
@@ -210,5 +213,19 @@
   </dialog>
 
   <script src="../script.js"></script>
+  <script>
+    /* Play the header video only while it is on screen. */
+    (function () {
+      var v = document.querySelector('.phead__video');
+      if (!v) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { v.controls = true; return; }
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+          else v.pause();
+        });
+      }, { threshold: 0.35 }).observe(v);
+    })();
+  </script>
 </body>
 </html>
