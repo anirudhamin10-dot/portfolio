@@ -23,12 +23,12 @@
 
   <header class="nav">
     <div class="nav__bar">
-      <a class="nav__brand" href="#top" aria-label="Anirudh Amin, back to top"><span class="nav__mark" aria-hidden="true"></span><span class="nav__name">Anirudh Amin</span></a>
+      <a class="nav__home" href="#top" aria-label="Home"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20h-5v-6H9v6H4z"/></svg></a>
       <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
       <ul class="nav__links" id="menu">
-        <li><a class="nav__link" href="#rover">Rover</a></li>
-        <li><a class="nav__link" href="#projects">Projects</a></li>
+        <li><a class="nav__link" href="#about">About</a></li>
         <li><a class="nav__link" href="#experience">Experience</a></li>
+        <li><a class="nav__link" href="#rover">Projects</a></li>
         <li><a class="nav__link" href="#skills">Skills</a></li>
         <li><a class="nav__link" href="#contact">Contact</a></li>
       </ul>
@@ -39,90 +39,80 @@
   <main>
 
     <!-- Hero -->
-    <section class="hero dark">
-      <figure class="hero__media">
-        <img src="assets/hero-pc.jpg" width="1100" height="1461" fetchpriority="high" alt="Inside my custom gaming PC: a Ryzen processor in an orange and black AM4 motherboard, with red memory modules and an NVMe drive.">
-        <figcaption>Ryzen 5 3600 on a B450, my first build</figcaption>
-      </figure>
-      <div class="wrap hero__inner">
-        <div class="hero__copy">
-          <p class="eyebrow hero__eyebrow"><img class="portrait" src="assets/portrait.jpg" width="400" height="400" alt="Portrait of Anirudh Amin."><span class="hero__tags"><span>Electronics and embedded systems</span><span class="hero__tag-red">Automotive enthusiast</span></span></p>
-          <h1 class="hero__name">
-            <span class="hero__line"><span>Anirudh</span></span>
-            <span class="hero__line"><span>Amin</span></span>
-          </h1>
-          <div class="hero__actions">
-            <a class="btn btn--line" href="#rover">Latest project</a>
-            <a class="btn btn--line" href="assets/Anirudh-Amin-Resume.pdf">Download resume</a>
-          </div>
-        </div>
+    <section class="stage dark">
+      <div class="stage__slats" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <img class="stage__photo" src="assets/hero-pc.jpg" width="1100" height="1461" fetchpriority="high" alt="Inside my custom gaming PC: processor, motherboard and red memory modules.">
+      <div class="wrap stage__copy">
+        <h1>Anirudh<br>Amin</h1>
+        <p>Electronics student building embedded, sensing and control systems.</p>
+        <a class="btn btn--solid" href="#rover">See my projects</a>
       </div>
-      <ul class="hero__facts wrap">
-        <li><span>Education</span>B.Tech, Electronics and Communication, IIIT Sri City, 2027</li>
-        <li><span>Internship</span>Ex-intern, Design and Development, AVIRATA Defence Systems, 2026</li>
-        <li><span>Award</span>1st place, Electroforge Hackathon, Utkrishta 2024</li>
-      </ul>
     </section>
 
-    <!-- Featured: latest project -->
-    <section class="section section--alt" id="rover">
+    <section class="section" id="about">
+      <div class="wrap about">
+        <div class="about__photo">
+          <img src="assets/portrait.jpg" width="400" height="400" alt="Portrait of Anirudh Amin.">
+        </div>
+        <div class="about__text">
+          <h2 class="title">About me</h2>
+          <p class="lede">I’m a final-year Electronics and Communication Engineering student at IIIT Sri City, from Mangaluru.</p>
+          <p>I like working close to the hardware: register-level STM32 code, device drivers, FreeRTOS, and the sensors and wiring around them. At AVIRATA Defence Systems I built a touchscreen monitoring unit for an EDM machine.</p>
+          <p>It started early. I built my first gaming PC at 14, after two months helping out at a computer repair shop, and I’m still an automotive enthusiast.</p>
+          <p>I’m looking for embedded systems and systems engineering roles.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section class="section section--alt" id="experience">
       <div class="wrap">
-        <div class="edm-head">
+        <h2 class="title">Experience</h2>
+        <ol class="timeline">
+          <li class="job">
+            <p class="job__when">May to July 2026<br>Bengaluru, India</p>
+            <div>
+              <h3>AVIRATA Defence Systems</h3>
+              <p class="job__role">Intern, Design and Development</p>
+              <ul>
+                <li>Designed an ESP32-S3 HMI that tracks an electrical discharge machine’s state, cycle count and run and idle time.</li>
+                <li>Ran sensing and storage as FreeRTOS tasks on separate cores, with SD logging that survives power loss.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="job">
+            <p class="job__when">July to August 2025<br>Mangaluru, India</p>
+            <div>
+              <h3>Mangalore Chemicals and Fertilisers</h3>
+              <p class="job__role">Intern, Process Control and Instrumentation</p>
+              <ul>
+                <li>Studied sensors, transmitters and DCS, PLC and SCADA control in a chemical plant.</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Featured project -->
+    <section class="section" id="rover">
+      <div class="wrap demo-split demo-split--top">
+        <div>
           <h2 class="title">Autonomous SLAM Explorer</h2>
-          <div>
-            <p class="lede">A tracked rover that maps an unknown room with LiDAR and drives itself to any point you click.</p>
-            <p class="lede">SLAM, path planning, and obstacle avoidance all run in Python on a Raspberry Pi riding on the chassis. The map shows live on a desktop GUI, and the rover stops if that link goes quiet.</p>
-          </div>
+          <p class="lede" style="margin-top: 26px;">A tracked rover that maps an unknown room with LiDAR and drives itself to any point you click. A team project.</p>
+          <p class="more"><a class="go" href="projects/autonomous-slam-explorer.html">Read the full write-up<span class="go__dot" aria-hidden="true"></span></a></p>
         </div>
-
-        <div class="feature">
-          <figure class="fig feature__fig">
-            <button class="fig__open" type="button">
-              <img src="assets/projects/rover.jpg" width="1400" height="1248" loading="lazy" alt="The tracked rover with a LiDAR unit on top, a Raspberry Pi on the deck, and two lamps at the front.">
-            </button>
-            <figcaption>The rover with its LiDAR, Raspberry Pi, and front lamps. Click to enlarge.</figcaption>
-          </figure>
-          <dl class="spec">
-            <div class="spec__row"><dt>Chassis</dt><dd>Waveshare UGV Beast, tracked skid-steer, about 2 kg</dd></div>
-            <div class="spec__row"><dt>Compute</dt><dd>Raspberry Pi 4B (8 GB) running Python 3.13 with numba</dd></div>
-            <div class="spec__row"><dt>LiDAR</dt><dd>YDLiDAR G4 at about 9.7 Hz, roughly 930 points per scan</dd></div>
-            <div class="spec__row"><dt>IMU</dt><dd>ICM-20948 on the driver board, blended with scan matching for heading</dd></div>
-          </dl>
-        </div>
-
-        <div class="demo-split">
-          <div class="demo-split__text">
-            <h3 class="sub">Three phases</h3>
-            <ol class="steps">
-              <li>
-                <h4>Teleoperate and map</h4>
-                <p>Drive with an Xbox controller or keyboard while ICP-SLAM turns LiDAR scans into an occupancy grid on a live dashboard.</p>
-              </li>
-              <li>
-                <h4>Navigate on its own</h4>
-                <p>Click a point on the map and the rover plans an A* path and follows it with pure pursuit. Frontier exploration lets it map unexplored space by itself.</p>
-              </li>
-              <li>
-                <h4>Move everything onboard</h4>
-                <p>The full stack moves onto the Raspberry Pi. The PC becomes a viewer, and the rover stops if the link goes quiet.</p>
-              </li>
-            </ol>
-          </div>
-          <figure class="fig demo">
+        <figure class="fig demo">
             <video class="demo__video" muted loop playsinline preload="metadata" poster="assets/projects/rover.jpg" aria-label="The rover building a map of a room and driving to a clicked goal">
               <source src="assets/projects/slam-demo.mp4" type="video/mp4">
             </video>
             <figcaption>The rover mapping a room and driving to a clicked goal.</figcaption>
           </figure>
-        </div>
-
-
-        <p class="more"><a class="go" href="projects/autonomous-slam-explorer.html">Read the full write-up<span class="go__dot" aria-hidden="true"></span></a></p>
       </div>
     </section>
 
     <!-- Projects: each one opens on its own page -->
-    <section class="section section--flush" id="projects">
+    <section class="section section--alt section--flush" id="projects">
       <div class="wrap">
         <h2 class="title">Projects</h2>
         <p class="lede">Each project opens on its own page with the full write-up.</p>
@@ -145,7 +135,7 @@
             <span class="tile__body">
               <span class="tile__label">Machine learning on ESP32</span>
               <h3 class="tile__title">Split AC Fault Detection</h3>
-              <span class="tile__text">A data logger for a real split AC, a physics-based fault simulator, and a 2 KB neural network that runs on an ESP32.</span>
+              <span class="tile__text">A team project: a data logger for a real split AC, a physics-based fault simulator, and a 2 KB neural network that runs on an ESP32.</span>
               <span class="go">Discover<span class="go__dot" aria-hidden="true"></span></span>
             </span>
           </a>
@@ -186,7 +176,7 @@
               <div class="slide__copy">
                 <h3>Anti-Pinch Power Windows</h3>
                 <p>An automotive safety system for power windows. The logic checks that both switches close together at the top boundary, and rolls the window down at once when a single switch fires because something is in the way.</p>
-                <p class="slide__tags">Automotive safety, switch logic</p>
+                <p class="slide__tags">8051, stepper motor, switch logic</p>
               </div>
               <div class="slide__art slide__art--dark" aria-hidden="true"><span>01</span><em>Automotive</em></div>
             </li>
@@ -216,70 +206,36 @@
       </div>
     </section>
 
-    <!-- Experience -->
-    <section class="section section--alt" id="experience">
-      <div class="wrap">
-        <h2 class="title">Experience</h2>
-        <ol class="timeline">
-          <li class="job">
-            <p class="job__when">May to July 2026<br>Bengaluru, India</p>
-            <div>
-              <h3>AVIRATA Defence Systems</h3>
-              <p class="job__role">Intern, Design and Development</p>
-              <ul>
-                <li>Designed a Human-Machine Interface device with a custom UI in EEZ Studio for an electrical discharge machine. It tracks real-time machine status, uptime, and cycle count, and keeps its data logs and telemetry across power cycles.</li>
-                <li>Documented system wiring schematics and pinouts to standardize assembly on production lines.</li>
-              </ul>
-            </div>
-          </li>
-          <li class="job">
-            <p class="job__when">July to August 2025<br>Mangaluru, India</p>
-            <div>
-              <h3>Mangalore Chemicals and Fertilisers</h3>
-              <p class="job__role">Intern, Process Control and Instrumentation</p>
-              <ul>
-                <li>Analyzed how control systems, electronic sensors, and actuators are used in making chemicals and fertilisers.</li>
-                <li>Studied the working principles, signal conversion, and industrial uses of transducers and industrial transmitters.</li>
-                <li>Monitored plant operations run through DCS, PLC, and SCADA control architectures.</li>
-              </ul>
-            </div>
-          </li>
-        </ol>
-      </div>
-    </section>
-
     <!-- Skills, education, achievements -->
-    <section class="section" id="skills">
+    <section class="section section--alt" id="skills">
       <div class="wrap">
         <h2 class="title">Skills</h2>
         <div class="skills">
           <div>
-            <h3 class="sub">Programming</h3>
+            <h3 class="sub">Embedded</h3>
             <ul class="list">
-              <li>C</li>
-              <li>C++</li>
-              <li>Embedded C/C++</li>
+              <li>STM32, register-level and HAL</li>
+              <li>FreeRTOS and device drivers</li>
+              <li>ADC, DMA, timers, PWM, interrupts</li>
+              <li>UART, I2C, ESP-NOW</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="sub">Languages and hardware</h3>
+            <ul class="list">
+              <li>C and C++, including embedded</li>
               <li>Python</li>
+              <li>STM32, ESP32, 8051</li>
+              <li>Raspberry Pi, Arduino</li>
             </ul>
           </div>
           <div>
-            <h3 class="sub">Hardware</h3>
+            <h3 class="sub">Tools</h3>
             <ul class="list">
-              <li>STM32</li>
-              <li>Raspberry Pi</li>
-              <li>ESP32 and ESP8266</li>
-              <li>Arduino</li>
-              <li>Sensors and actuators</li>
-            </ul>
-          </div>
-          <div>
-            <h3 class="sub">Software and tools</h3>
-            <ul class="list">
-              <li>STM32CubeIDE , STM32CubeMX</li>
-              <li>MATLAB, Simulink, and Simscape</li>
-              <li>Arduino IDE</li>
+              <li>STM32CubeIDE and CubeMX</li>
+              <li>MATLAB, Simulink, Simscape</li>
               <li>LTSpice</li>
-              <li>EEZ Studio</li>
+              <li>EEZ Studio and LVGL</li>
             </ul>
           </div>
         </div>
@@ -289,7 +245,7 @@
             <h3 class="sub">Education</h3>
             <div class="entry">
               <strong>B.Tech in Electronics and Communication Engineering</strong>
-              <span>Indian Institute of Information Technology Sri City, 2023 to 2027</span>
+              <span>Indian Institute of Information Technology Sri City, 2023 to 2027. CGPA 7.92</span>
             </div>
             <div class="entry">
               <strong>Lourdes Central School (CBSE), Mangaluru</strong>

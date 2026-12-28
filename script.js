@@ -45,7 +45,7 @@ if (nav) {
   const bar = document.createElement("span");
   bar.className = "progress";
   bar.setAttribute("aria-hidden", "true");
-  nav.appendChild(bar);
+  nav.querySelector(".nav__bar").appendChild(bar);
 
   let ticking = false;
   const update = () => {
@@ -68,7 +68,7 @@ if ("IntersectionObserver" in window && !reduceMotion) {
     "main .title", "main .section .lede", ".spec__row", ".steps li", ".tile", ".slider", ".job",
     ".skills > div", ".pair > div", ".fig", ".stat", ".result", ".split > div", ".tbl-wrap",
     ".bars", ".mail", ".links", ".phead__media", ".next__link", ".more", ".prose", ".crumb",
-    ".phead__actions"
+    ".phead__actions", ".about > div"
   ].join(","));
 
   document.documentElement.classList.add("js");
@@ -190,3 +190,17 @@ document.querySelectorAll(".slider").forEach((slider) => {
 
   show(0);
 });
+
+// Highlight the top-bar link for the section on screen (home page only)
+if (document.getElementById("about") && "IntersectionObserver" in window) {
+  const alias = { projects: "rover", more: "rover" };
+  const links = document.querySelectorAll(".nav__link");
+  const spy = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      const id = alias[e.target.id] || e.target.id;
+      links.forEach((a) => a.classList.toggle("is-current", a.getAttribute("href") === `#${id}`));
+    });
+  }, { rootMargin: "-45% 0px -54% 0px" });
+  document.querySelectorAll(".stage, main section[id]").forEach((s) => spy.observe(s));
+}

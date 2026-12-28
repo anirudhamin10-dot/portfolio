@@ -13,12 +13,12 @@
 
   <header class="nav">
     <div class="nav__bar">
-      <a class="nav__brand" href="../index.html" aria-label="Anirudh Amin, home"><span class="nav__mark" aria-hidden="true"></span><span class="nav__name">Anirudh Amin</span></a>
+      <a class="nav__home" href="../index.html" aria-label="Home"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20h-5v-6H9v6H4z"/></svg></a>
       <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
       <ul class="nav__links" id="menu">
-        <li><a class="nav__link" href="../index.html#rover">Rover</a></li>
-        <li><a class="nav__link" href="../index.html#projects">Projects</a></li>
+        <li><a class="nav__link" href="../index.html#about">About</a></li>
         <li><a class="nav__link" href="../index.html#experience">Experience</a></li>
+        <li><a class="nav__link" href="../index.html#rover">Projects</a></li>
         <li><a class="nav__link" href="../index.html#skills">Skills</a></li>
         <li><a class="nav__link" href="../index.html#contact">Contact</a></li>
       </ul>
@@ -34,7 +34,7 @@
         <div class="phead__grid">
           <div>
             <h1 class="title title--lg">Split AC Fault Detection</h1>
-            <p class="lede">A low-cost way to catch faults in a 1.5-ton split AC. A data logger collects readings from the real unit, a refrigeration-cycle simulator built in MATLAB Simscape Fluids supplies the faults too risky to cause, and a 2 KB neural network runs on an ESP32.</p>
+            <p class="lede">A low-cost way to catch faults in a 1.5-ton split AC. A data logger collects readings from the real unit, a refrigeration-cycle simulator built in MATLAB Simscape Fluids supplies the faults too risky to cause, and a 2 KB neural network runs on an ESP32. A team project: I built the embedded hardware, firmware and simulator, and a teammate built the neural network.</p>
             <div class="phead__actions">
               <a class="btn btn--solid" href="https://github.com/anirudhamin10-dot/Data-Logger-for-split-AC-system" target="_blank" rel="noopener">Data logger code on GitHub</a>
             </div>
@@ -80,6 +80,14 @@
           <li class="stat"><strong>6</strong><span>fault types, plus double faults</span></li>
           <li class="stat"><strong>5 s</strong><span>sample interval, 20 minutes per run</span></li>
         </ul>
+        <div class="figs">
+          <figure class="fig fig--full">
+            <button class="fig__open" type="button">
+              <img src="../assets/projects/ac-simscape-example.png" loading="lazy" alt="Simscape block diagram of a refrigeration cycle with compressor, condenser, liquid receiver, expansion valve and evaporator.">
+            </button>
+            <figcaption>The MathWorks refrigeration-cycle example (R410A, thermostatic expansion valve) that the simulator was adapted from. Click to enlarge.</figcaption>
+          </figure>
+        </div>
         <p class="prose">It is a MATLAB Simscape Fluids model of a 1.5-ton, fixed-speed, capillary-tube AC, adapted from the MathWorks refrigeration-cycle example. Refrigerant property tables for R32 and R410A were generated with CoolProp, and the runs were executed in parallel with the Parallel Computing Toolbox. For each run the solver settles on evaporating and condensing temperature and how much of each coil is superheated or subcooled. Charge faults come from a refrigerant-inventory balance, so charge is a physical quantity. Faults change physical parameters only; superheat, subcooling, temperatures, and power come out of the solver and are never set by hand. Solver failures (23 of them) are logged rather than hidden.</p>
         <p class="prose">Each run produces a 20-minute series sampled every 5 seconds. Every simulated sensor then adds its own bias, lag, noise, and quantisation, so the classifier never sees perfect values. The classifier is a scikit-learn network trained on windowed features, with every split made by virtual unit rather than by window.</p>
 
